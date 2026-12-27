@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tebibu Solomon, Polymath Designer</title>
+<meta name="description" content="Portfolio of Tebibu Solomon (Solson Designs), Addis Ababa: brand identity, UI and icon systems, fashion graphics, interiors and furniture, architecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&family=Noto+Sans+Ethiopic:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>try{var w=JSON.parse(sessionStorage.getItem('wipe'));if(w){document.documentElement.classList.add('wiping');document.documentElement.style.setProperty('--w',w.color)}}catch(e){}</script>
+<style>
+/* ------------------------------------------------------------------
+   Tebibu Solomon · Portfolio website · Project view ("column gallery")
+   Tokens come from ../00 CLAUDE CODE HANDOFF/design-tokens.css
+   ------------------------------------------------------------------ */
+/* Display face on the web: Urbanist (open licence), chosen by Tebibu in place of Samsung Sharp Sans,
+   which has no web licence. Samsung Sharp Sans stays in the PDF portfolio. */
+
+:root{
+  --paper:#F4F1EA;          /* ground, warm paper of the portfolio */
+  --ink:#2F3036;            /* text */
+  --ink-2:#8C8A85;          /* second line, quiet notes */
+  --white:#FFFFFF;
+  --cols:5;
+  --pad:clamp(16px,1.9vw,32px);
+  --font-display:"Urbanist","Poppins",system-ui,sans-serif;
+  --font-body:"Poppins",system-ui,sans-serif;
+  --font-amharic:"Ethiopic Abay","Noto Sans Ethiopic","Nyala",serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  /* folder colours, one per project (from the portfolio dividers) */
+  --f1:#E25120; --f2:#E4A11C; --f3:#BC3925; --f4:#660C0D; --f5:#2B2929;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);overflow:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.am{font-family:var(--font-amharic);font-weight:500;letter-spacing:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--f1);outline-offset:3px}
+
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--paper)}
+#layers{position:absolute;inset:0;z-index:0}
+
+/* ---------- Project layers (full-screen pictures, revealed through a clip-path) ---------- */
+.layer{position:absolute;inset:0;clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);will-change:clip-path;visibility:hidden;color:var(--white)}
+.layer.is-live{visibility:visible}
+.layer .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.6s var(--ease-out)}
+.layer.is-open .media{transform:scale(1)}
+.layer .scrim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  /* taste-skill-ignore: neutral scrim over the picture */
+  background:linear-gradient(to top,rgba(10,10,12,.62) 0%,rgba(10,10,12,.18) 38%,rgba(10,10,12,0) 60%), /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
+             linear-gradient(to bottom,rgba(10,10,12,.28) 0%,rgba(10,10,12,0) 22%)} /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
+.layer.is-open .scrim{opacity:1}
+
+.info{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 4px);width:calc(40% - var(--pad)*2)}
+.info h2{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,5vw,104px);line-height:.95;letter-spacing:-.035em}
+.info .kind{margin-top:14px;font-size:clamp(14px,1vw,17px);font-weight:400;color:rgba(255,255,255,.78)}
+.info .kind .am{font-size:1.05em;margin-right:.35em;color:#fff}
+.desc{position:absolute;left:calc(40% + var(--pad));bottom:calc(var(--pad) + 8px);width:min(30%,420px);
+  font-size:clamp(15px,1.05vw,19px);line-height:1.5;color:rgba(255,255,255,.62)}
+.desc b{font-weight:500;color:#fff}
+.view{display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:44px;padding:0 20px;border-radius:22px;
+  background:#fff;color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;transition:gap .3s var(--ease-out),background-color .2s}
+.view:hover,.view:focus-visible{gap:16px}
+.view svg{width:16px;height:16px}
+.layer.is-light .view{background:var(--ink);color:#fff}
+.nav{display:block;margin-bottom:6px}
+.nav a{text-decoration:none;font-weight:500;margin-left:18px}
+.wipe{position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--w,var(--ink));clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+html.wiping .wipe{clip-path:none}
+.detail{position:absolute;right:var(--pad);top:50%;width:clamp(88px,7.4vw,132px);aspect-ratio:1;border-radius:50%;
+  overflow:hidden;transform:translateY(-50%);outline:3px solid rgba(255,255,255,.9);outline-offset:0}
+.detail img{width:100%;height:100%;object-fit:cover;display:block}
+.detail.icon{background:#FDE3DD;display:grid;place-items:center}
+.detail.icon svg{width:56%;height:56%}
+
+/* entrance of the open state: title, then line, then text, then detail */
+.info h2,.info .kind,.desc,.detail{opacity:0;translate:0 22px;transition:opacity .5s ease,translate .7s var(--ease-out)}
+.layer.is-open .info h2{opacity:1;translate:0 0;transition-delay:.05s}
+.layer.is-open .info .kind{opacity:1;translate:0 0;transition-delay:.13s}
+.layer.is-open .desc{opacity:1;translate:0 0;transition-delay:.21s}
+.layer.is-open .detail{opacity:1;translate:0 0;transition-delay:.3s}
+
+/* ---------- Column hit areas + labels ---------- */
+.cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--cols),1fr)}
+.col{position:relative;height:100%;text-align:left;outline-offset:-6px}
+.col .label{position:absolute;left:var(--pad);bottom:var(--pad);display:block;mix-blend-mode:difference;color:#fff}
+.col .label strong{display:block;font-weight:500;font-size:clamp(13px,.95vw,16px);line-height:1.3}
+.col .label span{display:block;font-weight:400;font-size:clamp(12px,.82vw,14px);line-height:1.35;opacity:.6}
+.col .tab{position:absolute;left:var(--pad);bottom:calc(var(--pad) + clamp(46px,3.2vw,54px));width:26px;height:7px;
+  border-radius:5px 9px 0 0;background:var(--c);transform-origin:left bottom;transition:transform .5s var(--ease-out)}
+.col:hover .tab,.col:focus-visible .tab{transform:scaleX(1.9)}
+body.is-open .cols{pointer-events:none}
+body.is-open .col .label,body.is-open .col .tab{opacity:0;transition:opacity .25s}
+.col .label,.col .tab{transition:opacity .4s ease .2s,transform .5s var(--ease-out)}
+
+/* ---------- Fixed chrome ---------- */
+.mast{position:absolute;top:var(--pad);left:calc(40% + var(--pad));z-index:6;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.mast h1{font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.1vw,60px);line-height:.98;letter-spacing:-.03em}
+.mast h1 span{display:block;opacity:.52}
+.brand{position:absolute;top:var(--pad);left:var(--pad);z-index:6;mix-blend-mode:difference;color:#fff;font-weight:500;font-size:15px;text-decoration:none}
+.contact{position:absolute;top:var(--pad);right:var(--pad);z-index:6;mix-blend-mode:difference;color:#fff;text-align:right;font-size:15px;line-height:1.45}
+.contact a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:transparent;transition:text-decoration-color .3s}
+.contact a:hover,.contact a:focus-visible{text-decoration-color:currentColor}
+.contact .city{opacity:.6}
+
+.back{position:absolute;right:var(--pad);bottom:var(--pad);z-index:7;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85); /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
+  opacity:0;pointer-events:none;transform:scale(.8);transition:opacity .35s ease,transform .5s var(--ease-out),background-color .25s}
+body.is-open .back{opacity:1;pointer-events:auto;transform:scale(1);transition-delay:.35s}
+.back:hover{background:rgba(255,255,255,.16)}
+.back:active{transform:scale(.94)}
+.back svg{width:18px;height:18px}
+
+.pager{position:absolute;right:calc(var(--pad) + 68px);bottom:calc(var(--pad) + 14px);z-index:7;display:flex;gap:18px;color:#fff;
+  font-size:14px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+body.is-open .pager{opacity:1;pointer-events:auto;transition-delay:.45s}
+.pager button{opacity:.7;transition:opacity .2s}
+.pager button:hover,.pager button:focus-visible{opacity:1}
+
+/* light pictures (Getlinked film): dark text, paper scrim */
+.layer.is-light{color:var(--ink)}
+.layer.is-light .scrim{background:linear-gradient(to top,rgba(244,241,234,.85) 0%,rgba(244,241,234,.3) 34%,rgba(244,241,234,0) 55%)} /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
+.layer.is-light .info .kind{color:rgba(47,48,54,.75)}
+.layer.is-light .info .kind .am{color:var(--ink)}
+.layer.is-light .desc{color:rgba(47,48,54,.62)}
+.layer.is-light .desc b{color:var(--ink)}
+body.on-light .back{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(47,48,54,.7)} /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
+body.on-light .back:hover{background:rgba(47,48,54,.08)}
+body.on-light .pager{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Phone: columns become rows that open from the left ---------- */
+@media (max-width:760px){
+  .cols{grid-template-columns:1fr;grid-template-rows:repeat(var(--cols),1fr)}
+  .col .label{bottom:12px}
+  .col .tab{bottom:calc(12px + 44px)}
+  .mast{left:auto;right:var(--pad);text-align:right}
+  .mast h1{font-size:24px}
+  body.is-open .mast,body.is-open .brand{opacity:0;transition:opacity .3s}
+  .contact{top:auto;bottom:auto;display:none}
+  .info{width:auto;right:var(--pad);bottom:180px}
+  .info h2{font-size:44px}
+  .desc{left:var(--pad);width:auto;right:90px;bottom:var(--pad);font-size:15px}
+  .detail{top:var(--pad);transform:none;width:76px}
+  .pager{right:var(--pad);bottom:auto;top:calc(var(--pad) + 96px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .layer .media{transition:none;transform:none}
+  .info h2,.info .kind,.desc,.detail{translate:0 0}
+}
+</style>
+</head>
+<body>
+<div class="wipe" aria-hidden="true"></div>
+<main class="stage" id="stage">
+  <a class="brand" href="./">Solson Designs</a>
+
+  <header class="mast">
+    <h1>Tebibu Solomon <span>Polymath Designer</span></h1>
+  </header>
+
+  <p class="contact">
+    <span class="nav"><a href="about.html" data-wipe="#2F3036">About</a><a href="contact.html" data-wipe="#2F3036">Contact</a></span>
+    <a href="mailto:tebibusolomon251@gmail.com?subject=Hello%20Tebibu">tebibusolomon251@gmail.com</a><br>
+    <span class="city">Addis Ababa, Ethiopia</span>
+  </p>
+
+  <!-- project layers are written here by the script from PROJECTS -->
+  <div id="layers"></div>
+
+  <nav class="cols" id="cols" aria-label="Projects"></nav>
+
+  <div class="pager" aria-label="Browse projects">
+    <button type="button" id="prev">Previous</button>
+    <button type="button" id="next">Next</button>
+  </div>
+  <button class="back" id="back" type="button" aria-label="Back to all projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </button>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+
+<script>
+/* ==================================================================
+   PROJECTS: the only thing to edit when adding or changing work.
+   Copy comes from 00 CLAUDE CODE HANDOFF/03_CONTENT.md.
+   Years are confirmed and shown on the case pages (work/*.html), not in the columns.
+   ================================================================== */
+const PROJECTS = [
+  { id:'sit', label:'SIT Identity', kind:'Branding', colour:'var(--f1)',
+    title:'SIT Brand Identity',
+    sub:'Brand identity · Shaggar Institute of Technology',
+    lead:'One mark, four readings:',
+    text:'a sun lighting a sea, a star in the making, a book opened for all, and rivers converging into one. A logo family in three languages, six colours, a pattern and the campus applications.',
+    media:{ type:'image', src:'assets/sit.jpg', alt:'Campus building with the SIT mark above the entrance' },
+    detail:{ src:'assets/sit-detail.jpg', alt:'The SIT logomark' } },
+
+  { id:'getlinked', label:'Getlinked', kind:'UI design', colour:'var(--f2)', light:true,
+    title:'Getlinked',
+    sub:'Icon system & UI · Ethiopian professionals network',
+    lead:'24 icons drawn from everyday Ethiopian objects,',
+    text:'from the gojo bet and the jebena to buna and the mesob, each with its own tap animation. Plus the interface, link previews and favicon set.',
+    media:{ type:'video', src:'assets/getlinked.mp4', poster:'assets/getlinked-poster.jpg', alt:'Getlinked icon motion film' },
+    detail:{ icon:'<svg viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.122) translate(-10.875 -12.75)"><path d="M7 15.5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M10.7 10.7L11 5h2l.3 5.7M10.2 5h3.6M7.6 13.4L4.2 10.2M13.2 7.4c4.2 0 5.6 3.8 3.2 5.8" fill="none" stroke="#EE402F" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"/></g></svg>', alt:'Messages icon drawn as a jebena' } },
+
+  { id:'tegur', label:'Tegur', kind:'Fashion', colour:'var(--f3)',
+    title:'Tegur',
+    am:'ጠጉር',   /* spelling confirmed by Tebibu */
+    sub:'Tee collection · African Mosaïque × Solson Designs',
+    lead:'Four Ethiopian hairstyles, each drawn in a single line',
+    text:'and embroidered in gold thread: Gofere, Clay Braid, Albaso and Gufta, with a bilingual logotype and a ten-post launch campaign.',
+    media:{ type:'image', src:'assets/tegur.jpg', alt:'Two single-line hairstyle portraits embroidered on a grey tee' },
+    detail:{ src:'assets/tegur-detail.jpg', alt:'Embroidery close-up' } },
+
+  { id:'studio', label:'My Studio', kind:'Interior & furniture', colour:'var(--f4)',
+    title:'My Studio',
+    am:'የጥበብ በዓት',
+    sub:'Interior & furniture · Addis Ababa',
+    lead:'One 3.8 × 4 m room, five zones, no walls between them.',
+    text:'The desk becomes the bed, so the room holds one mode at a time. Documented in the series I Made My Own Furniture.',
+    media:{ type:'video', src:'assets/studio.mp4', poster:'assets/studio-poster.jpg', alt:'Axonometric animation of the studio furnishing itself' },
+    detail:{ src:'assets/studio-detail.jpg', alt:'The begena in the reading nook' } },
+
+  { id:'dormitory', label:'SIT Dormitory', kind:'Architecture', colour:'var(--f5)',
+    title:'SIT Dormitory',
+    sub:'Architecture · Koye Feche, Shaggar City',
+    lead:'Housing for 1,020 students in three G+4 buildings.',
+    text:'Sawtooth balconies turn the windows away from the low south-west sun at 9° North; 8 m bridges link the wings.',
+    media:{ type:'image', src:'assets/dormitory.jpg', alt:'Aerial render of the dormitory building beside the campus road' },
+    detail:{ src:'assets/dormitory-detail.jpg', alt:'Bunk bed and desk unit, 205 cm' } }
+];
+
+/* ==================================================================
+   Column gallery engine
+   Each project is one full-screen layer. Its clip-path is a single
+   polygon built from N column slices; every slice has its own
+   progress (0 hidden → 1 full) and a slanted leading edge that leans
+   toward the column the movement started from.
+   ================================================================== */
+(() => {
+  const N = PROJECTS.length;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch  = matchMedia('(hover: none)').matches;
+  const phone  = () => innerWidth <= 760;
+  const layersEl = document.getElementById('layers');
+  const colsEl   = document.getElementById('cols');
+  const live     = document.getElementById('live');
+  document.documentElement.style.setProperty('--cols', N);
+
+  const T = { hover: 650, open: 950, close: 780, stagger: 85, slant: .2 };
+  const ease = {
+    out: t => 1 - Math.pow(1 - t, 3),
+    inOut: t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2
+  };
+
+  /* ---------- build DOM ---------- */
+  const layers = PROJECTS.map((p, i) => {
+    const el = document.createElement('section');
+    el.className = 'layer' + (p.light ? ' is-light' : '');
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('aria-label', p.title);
+    const m = p.media;
+    const media = m.type === 'video'
+      ? `<video class="media" src="${m.src}" poster="${m.poster}" muted loop playsinline preload="metadata" aria-label="${m.alt}"></video>`
+      : `<img class="media" src="${m.src}" alt="${m.alt}" ${i ? 'loading="lazy"' : ''} decoding="async">`;
+    const det = p.detail.icon
+      ? `<figure class="detail icon" role="img" aria-label="${p.detail.alt}">${p.detail.icon}</figure>`
+      : `<figure class="detail"><img src="${p.detail.src}" alt="${p.detail.alt}" loading="lazy"></figure>`;
+    el.innerHTML = `${media}<div class="scrim"></div>
+      <div class="info"><h2>${p.title}</h2><p class="kind">${p.am ? `<span class="am" lang="am">${p.am}</span>` : ''}${p.sub}</p></div>
+      <div class="desc"><p><b>${p.lead}</b> ${p.text}</p>
+        <a class="view" href="work/${p.id}.html" data-wipe="${p.colour}" tabindex="-1">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>${det}`;
+    layersEl.appendChild(el);
+    return { el, video: el.querySelector('video'), p: new Float32Array(N), tw: new Array(N).fill(null), origin: i, z: 1 };
+  });
+
+  const cols = PROJECTS.map((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'col';
+    b.style.setProperty('--c', p.colour);
+    b.setAttribute('aria-label', `Open ${p.title}`);
+    b.innerHTML = `<i class="tab" aria-hidden="true"></i><span class="label"><strong>${p.label}</strong><span>${p.kind}</span></span>`;
+    colsEl.appendChild(b);
+    return b;
+  });
+
+  /* ---------- tween engine ---------- */
+  let raf = 0, zTop = 1;
+  function tween(L, col, to, dur, delay = 0, fn = ease.inOut) {
+    if (reduce) { L.p[col] = to; L.tw[col] = null; kick(); return; }
+    L.tw[col] = { from: L.p[col], to, dur, t0: performance.now() + delay, fn };
+    kick();
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function frame(now) {
+    raf = 0; let busy = false;
+    for (const L of layers) {
+      let changed = false;
+      for (let c = 0; c < N; c++) {
+        const t = L.tw[c]; if (!t) continue;
+        const k = Math.min(1, Math.max(0, (now - t.t0) / t.dur));
+        L.p[c] = t.from + (t.to - t.from) * t.fn(k);
+        changed = true;
+        if (k >= 1) L.tw[c] = null; else busy = true;
+      }
+      if (changed || reduce) paint(L);
+    }
+    if (busy) raf = requestAnimationFrame(frame);
+  }
+
+  /* The polygon. Desktop: slices are columns, reveal rises from the bottom.
+     Phone: slices are rows, reveal runs in from the left. */
+  function paint(L) {
+    const W = innerWidth, H = innerHeight, vertical = !phone();
+    const len = vertical ? H : W, span = (vertical ? W : H) / N;
+    const pts = []; let any = false;
+    for (let i = 0; i < N; i++) {
+      const p = L.p[i]; if (p > 0.0005) any = true;
+      const base = len * p, A = T.slant * len * Math.sin(Math.PI * p);
+      // leading edge leans toward the origin column
+      let e0, e1;
+      if (i < L.origin) { e0 = base - A/2; e1 = base + A/2; }
+      else if (i > L.origin) { e0 = base + A/2; e1 = base - A/2; }
+      else { e0 = base - A/2; e1 = base + A/2; }
+      e0 = Math.max(0, Math.min(len, e0)); e1 = Math.max(0, Math.min(len, e1));
+      const s0 = i * span, s1 = (i + 1) * span;
+      if (vertical) pts.push(`${s0}px ${H - e0}px`, `${s1}px ${H - e1}px`);
+      else pts.push(`${e0}px ${s0}px`, `${e1}px ${s1}px`);
+    }
+    const poly = vertical
+      ? `polygon(0px ${H}px, ${pts.join(',')}, ${W}px ${H}px)`
+      : `polygon(0px 0px, ${pts.join(',')}, 0px ${H}px)`;
+    L.el.style.clipPath = poly;
+    L.el.classList.toggle('is-live', any);
+    if (L.video) { if (any && L.video.paused) L.video.play().catch(()=>{}); if (!any && !L.video.paused) L.video.pause(); }
+  }
+  addEventListener('resize', () => layers.forEach(paint));
+
+  /* ---------- states ---------- */
+  let openIdx = -1, hoverIdx = -1, busyUntil = 0, kb = false;
+  addEventListener('keydown', () => { kb = true; }, true);
+  addEventListener('pointerdown', () => { kb = false; }, true);
+  const lift = L => { L.el.style.zIndex = ++zTop; };
+
+  function hoverIn(i) {
+    if (openIdx >= 0) return;
+    if (hoverIdx >= 0 && hoverIdx !== i) hoverOut(hoverIdx);
+    hoverIdx = i; const L = layers[i]; L.origin = i; lift(L);
+    tween(L, i, 1, T.hover, 0, ease.out);
+  }
+  function hoverOut(i) {
+    if (openIdx >= 0) return;
+    const L = layers[i]; if (hoverIdx === i) hoverIdx = -1;
+    tween(L, i, 0, T.hover * .85, 0, ease.out);
+  }
+
+  function open(i, fromIdx = -1) {
+    const L = layers[i]; L.origin = i; lift(L);
+    for (let c = 0; c < N; c++) tween(L, c, 1, T.open, Math.abs(c - i) * T.stagger);
+    const done = T.open + (N - 1) * T.stagger;
+    busyUntil = performance.now() + 250;
+    openIdx = i; hoverIdx = -1;
+    document.body.classList.add('is-open');
+    document.body.classList.toggle('on-light', !!PROJECTS[i].light);
+    L.el.setAttribute('aria-hidden', 'false');
+    layers.forEach((X, k) => { const v = X.el.querySelector('.view'); if (v) v.tabIndex = k === i ? 0 : -1; });
+    setTimeout(() => { if (openIdx === i) L.el.classList.add('is-open'); }, reduce ? 0 : 420);
+    if (fromIdx >= 0) setTimeout(() => {           // previous project sits underneath; clear it once covered
+      const F = layers[fromIdx]; if (openIdx === fromIdx) return;
+      F.el.classList.remove('is-open'); F.el.setAttribute('aria-hidden', 'true');
+      for (let c = 0; c < N; c++) { F.tw[c] = null; F.p[c] = 0; } paint(F);
+    }, reduce ? 0 : done);
+    live.textContent = `${PROJECTS[i].title}. ${PROJECTS[i].sub}`;
+    if (kb) document.getElementById('back').focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (openIdx < 0) return;
+    const i = openIdx, L = layers[i];
+    L.el.classList.remove('is-open');
+    L.el.setAttribute('aria-hidden', 'true');
+    const v = L.el.querySelector('.view'); if (v) v.tabIndex = -1;
+    document.body.classList.remove('is-open');
+    openIdx = -1;
+    let far = 0; for (let c = 0; c < N; c++) far = Math.max(far, Math.abs(c - i));
+    // the far columns fold away first, the project's own column last
+    for (let c = 0; c < N; c++) if (c !== i) tween(L, c, 0, T.close, (far - Math.abs(c - i)) * T.stagger * .8);
+    const keep = cols[i].matches(':hover') && !touch;
+    if (keep) hoverIdx = i;
+    else tween(L, i, 0, T.close, far * T.stagger * .8 + 120);
+    if (kb) cols[i].focus({ preventScroll: true }); else document.activeElement && document.activeElement.blur();
+    live.textContent = 'All projects';
+  }
+
+  function step(d) {
+    if (openIdx < 0) return;
+    const from = openIdx, to = (openIdx + d + N) % N;
+    layers[from].el.classList.remove('is-open');
+    open(to, from);
+  }
+
+  /* ---------- input ---------- */
+  cols.forEach((b, i) => {
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hoverIn(i); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hoverOut(i); });
+    b.addEventListener('focus', () => { if (kb && !b.matches(':hover')) hoverIn(i); });
+    b.addEventListener('blur',  () => { if (openIdx < 0 && !b.matches(':hover')) hoverOut(i); });
+    b.addEventListener('click', () => { if (openIdx < 0) open(i); });
+  });
+  document.getElementById('back').addEventListener('click', close);
+  document.getElementById('next').addEventListener('click', () => step(1));
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  addEventListener('keydown', e => {
+    if (openIdx < 0) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); step(-1); }
+  });
+  // swipe between projects on a phone
+  let sx = 0, sy = 0;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (openIdx < 0) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ---------- opening sequence: each folder lifts once, in turn ---------- */
+  layers.forEach(paint);
+  if (!reduce) {
+    PROJECTS.forEach((_, i) => {
+      setTimeout(() => { if (openIdx < 0 && hoverIdx < 0) { const L = layers[i]; L.origin = i; lift(L); tween(L, i, 1, 620, 0, ease.out); } }, 350 + i * 140);
+      setTimeout(() => { if (openIdx < 0 && hoverIdx !== i) tween(layers[i], i, 0, 620, 0, ease.out); }, 1250 + i * 140);
+    });
+  }
+
+  // deep link: index.html#getlinked opens that project
+  const hash = location.hash.slice(1);
+  const hi = PROJECTS.findIndex(p => p.id === hash);
+  if (hi >= 0) setTimeout(() => open(hi), reduce ? 0 : 400);
+  addEventListener('hashchange', () => {
+    const k = PROJECTS.findIndex(p => p.id === location.hash.slice(1));
+    if (k >= 0 && k !== openIdx) openIdx >= 0 ? (layers[openIdx].el.classList.remove('is-open'), open(k, openIdx)) : open(k);
+  });
+})();
+</script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
