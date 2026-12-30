@@ -1,0 +1,46 @@
+/* About and Contact: the portfolio's own paper, ink and folders */
+.start{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--gap);align-items:end;padding-top:clamp(110px,17svh,180px);padding-bottom:clamp(28px,3.4vw,56px)}
+.start p{max-width:36ch}
+.book{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,2.6vw,44px) var(--gap);align-items:start}
+.book img{width:100%}.book figcaption{margin-top:12px;color:var(--ink-2)}
+.book figure{grid-column:span 6}.book .rise{aspect-ratio:3/2;overflow:hidden}.book .rise img{height:100%;object-fit:cover}
+.habit{grid-column:1/9;margin-top:clamp(8px,1vw,18px);font:500 clamp(19px,1.6vw,28px)/1.35 var(--font-display);letter-spacing:-.02em}
+.path{background:var(--ink);color:#F4F1EA;margin-top:var(--gapy);padding-block:var(--gapy)}
+.path ol{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-top:clamp(28px,3.2vw,56px)}
+.path li{display:grid;justify-items:start;gap:2px}.path .ic{width:clamp(40px,3.4vw,58px);height:auto;margin-bottom:14px;stroke-width:2}
+.path .ic .a{fill:#F4F1EA}.path li:nth-child(n+3) .ic .a{fill:var(--ic)}.path li:last-child .ic .a{fill:#BC3925}
+.path b{font-weight:500}.path span{font-size:13.5px;opacity:.75}
+.path>p{margin-top:clamp(32px,3.6vw,64px);font:500 clamp(19px,1.6vw,28px)/1.35 var(--font-display);max-width:32em}
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,130px);padding-block:var(--gapy)}
+.who img{width:clamp(150px,16vw,260px);aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:22px}
+.who p{max-width:44ch}
+.me dl div{display:grid;grid-template-columns:8em 1fr;gap:18px;padding:13px 0;border-top:1px solid var(--line)}.me dt{font-weight:600}
+.stack{padding-bottom:calc(var(--gapy) + 20px)}.stack>div{margin-top:clamp(36px,3.4vw,56px);display:grid;gap:26px}
+.stack a .ic{width:34px;height:34px}
+.stack a{position:relative;display:grid;grid-template-columns:auto minmax(0,3fr) minmax(0,3fr) auto;gap:20px;align-items:center;min-height:clamp(76px,6vw,104px);padding:18px clamp(20px,3vw,48px);margin-left:calc(var(--i)*2.2%);background:var(--c);color:var(--o);text-decoration:none;border-radius:0 16px 16px 16px;transition:translate .6s var(--ease)}
+.stack a::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:clamp(130px,17%,240px);height:16px;background:var(--c);clip-path:polygon(0 0,84% 0,100% 100%,0 100%);border-top-left-radius:10px}
+.stack a:hover{translate:0 -14px}
+.stack b{font:600 clamp(19px,1.6vw,28px)/1.2 var(--font-display);letter-spacing:-.02em}.stack em{font-style:normal;font-weight:500}
+/* contact */
+.pg-contact{background:#E3DDD4}.pg-contact .foot{display:none}
+.talk{min-height:100svh;display:grid;place-items:center;padding:clamp(92px,13svh,130px) var(--pad) clamp(28px,5svh,56px)}
+.fold{position:relative;width:min(100%,1180px,118svh);aspect-ratio:1000/800}
+.fold>svg{position:absolute;inset:0;width:100%;height:100%}
+.fold .tall{display:none}
+.papers i{position:absolute;left:30%;width:calc(56% + var(--i)*3.1%);top:calc(1.5% + var(--i)*3%);height:40%;background:var(--c)}
+.js .papers i{animation:paper .9s calc(.35s + var(--i)*.09s) var(--ease) backwards}
+@keyframes paper{from{translate:0 34%}}
+.fold .in{position:absolute;inset:22% 9% 9%;display:flex;flex-direction:column}
+.fold h1{font-size:clamp(44px,5.4vw,92px);line-height:.95;letter-spacing:-.04em}
+.mail{display:inline-block;font:600 clamp(19px,2vw,34px)/1.2 var(--font-display);letter-spacing:-.025em;margin-top:.9em;text-decoration-thickness:2px;text-decoration-color:var(--f1);text-underline-offset:.18em}
+.mail:hover{text-decoration-color:currentColor}
+.soc{display:flex;gap:24px;margin-top:22px;font-weight:500}
+.end{margin-top:auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:760px){
+  .start,.me{grid-template-columns:minmax(0,1fr)}
+  .book figure,.habit{grid-column:1/-1}
+  .path ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+  .me dl div{grid-template-columns:1fr;gap:4px}
+  .stack a{grid-template-columns:auto 1fr auto;gap:4px 14px;margin-left:calc(var(--i)*1.4%)}.stack b{grid-column:2/-1}.stack .ic{grid-row:1/3}.stack span:not(.am){font-size:14px}
+  .papers i{width:calc(52% + var(--i)*2.6%);top:calc(-2% + var(--i)*2.4%)}.fold{aspect-ratio:350/560;width:min(100%,46svh)}.fold .wide{opacity:0}.fold .tall{display:block}.fold .in{inset:22% 10% 9%}
+}

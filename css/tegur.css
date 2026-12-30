@@ -1,0 +1,50 @@
+/* Tegur: cream #FFFAEB, wordmark magenta, line brown #573A1A, tee colours, gold thread */
+.pg-tegur{--paper:#FFFAEB;--ink:#3B2712;--ink-2:#6B5236;--mg:#E8486E;--mgt:#B3264A;--gold:#D9B36B;background:var(--paper)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;gap:clamp(18px,3vh,40px);padding-top:80px}
+.mark{position:absolute;color:var(--mg);left:50%;top:50%;translate:-50% -58%;width:max(100vw,150svh);max-width:none;opacity:.16}
+.row{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,4vw,80px);align-items:end;flex:1}
+.row .face{height:min(56svh,28vw);width:100%;color:#573A1A}
+.js .draw .pen path{stroke-dasharray:1 2;stroke-dashoffset:1.03;visibility:hidden}
+.js .draw.in .pen path{animation:draw var(--t) var(--a) cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes draw{0%{visibility:visible}100%{stroke-dashoffset:0;visibility:visible}}
+.js .draw .ink{opacity:0}.js .draw.in .ink{animation:ink .3s var(--end) linear forwards}
+@keyframes ink{to{opacity:1}}
+.hero .t{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gap);align-items:end;padding-bottom:clamp(24px,3.4vw,56px)}
+.hero p{max-width:34ch}
+.full{position:relative}.full img{width:100%;max-height:100svh;object-fit:cover}
+.full figcaption{padding-block:16px;color:var(--ink-2)}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,130px);padding-block:var(--gapy);align-items:center}
+.who img{width:100%}.pg-tegur figcaption{margin-top:12px;color:var(--ink-2)}
+blockquote{font:500 clamp(18px,1.5vw,25px)/1.4 var(--font-display);margin:20px 0;color:var(--mgt)}
+.intro dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px clamp(24px,3vw,56px);margin-top:32px}
+.intro dt{font-weight:600;font-size:13.5px;color:var(--mgt)}.intro dd{line-height:1.4}
+/* four full screens, each in a tee colour, stacking like folded shirts */
+.hair article{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--gold)}
+.h1{background:#435A78}.h2{background:#00536B}.h3{background:#3F0F3B}.h4{background:#EFDF9E}
+.hair .in{height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 var(--pad)}
+.hair article:nth-child(even) .face{order:2}
+.hair .face{height:min(74svh,50vw);width:100%}
+.hair h2{font-size:var(--h1);color:#FFFAEB}.hair p{color:#FFFAEB;font-size:clamp(16px,1.15vw,20px);line-height:1.5;max-width:36ch;margin-top:14px}
+.h4 .face{color:#C9304F}.hair .h4 h2,.hair .h4 p{color:var(--ink)}
+.tees{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;background:#fff;min-height:86svh}
+.shirts{display:grid;height:86svh;overflow:hidden}
+.shirts div{grid-area:1/1;height:100%;clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);transition:clip-path .85s var(--ease),z-index 0s .85s;z-index:0;background:#fff}
+.shirts img{height:100%;width:100%;object-fit:contain;object-position:50% 100%}
+[data-on=blue] .s-blue,[data-on=rose] .s-rose,[data-on=plum] .s-plum,[data-on=black] .s-black{clip-path:polygon(0 0,100% -18%,100% 100%,0 100%);z-index:2;transition:clip-path .85s var(--ease)}
+.ctl{padding:var(--pad) var(--pad) var(--pad) 0}.ctl p{margin-top:12px;max-width:34ch}
+.dots{padding-left:6px;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px}
+.dots button{display:grid;justify-items:center;gap:8px;font-size:13.5px}
+.dots i{width:48px;height:48px;border-radius:50%;background:var(--d);outline:2px solid transparent;outline-offset:4px;transition:outline-color .2s}
+.dots [aria-pressed=true] i{outline-color:var(--ink)}
+.flats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff}.flats img{width:100%}
+.lock{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,130px);align-items:center;padding-block:var(--gapy)}
+.mk{color:var(--mg);width:56%;margin-bottom:clamp(28px,4vw,64px)}.lock p{margin-top:12px;max-width:42ch}.lock img{width:100%}
+.pair{padding-block:var(--gapy)}.pair .rise{width:min(100%,760px)}.pair{display:grid;justify-items:center}.pair img{width:100%}
+@media (max-width:1024px){.hero .t,.intro,.lock{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .row{grid-template-columns:repeat(2,minmax(0,1fr))}.row .face{height:25svh}
+  .mark{width:150svh}
+  .hair .in{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.5fr) auto;padding-block:76px 48px;gap:28px}.hair article:nth-child(even) .face{order:0}.hair .face{height:100%;min-height:0}
+  .tees{grid-template-columns:minmax(0,1fr)}.shirts{height:72svh}.ctl{padding:var(--pad)}
+  .flats{grid-template-columns:1fr}
+}

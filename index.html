@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tebibu Solomon, Polymath Designer</title>
 <meta name="description" content="Portfolio of Tebibu Solomon (Solson Designs), Addis Ababa: brand identity, UI and icon systems, fashion graphics, interiors and furniture, architecture.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&family=Noto+Sans+Ethiopic:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script>try{var w=JSON.parse(sessionStorage.getItem('wipe'));if(w){document.documentElement.classList.add('wiping');document.documentElement.style.setProperty('--w',w.color)}}catch(e){}</script>
+<link rel="stylesheet" href="css/fonts.css">
+<script>try{var w=window.__wipe||JSON.parse(sessionStorage.getItem('wipe'));if(w){document.documentElement.classList.add('wiping');document.documentElement.style.setProperty('--w',w.color)}}catch(e){}</script>
 <style>
 /* ------------------------------------------------------------------
    Tebibu Solomon · Portfolio website · Project view ("column gallery")
@@ -32,7 +30,7 @@
   --f1:#E25120; --f2:#E4A11C; --f3:#BC3925; --f4:#660C0D; --f5:#2B2929;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
 body{background:var(--paper);color:var(--ink);font-family:var(--font-body);overflow:hidden;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .am{font-family:var(--font-amharic);font-weight:500;letter-spacing:0}
@@ -41,40 +39,43 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--f1);outline-offset:3px}
 
 .stage{position:fixed;inset:0;overflow:hidden;background:var(--paper)}
-#layers{position:absolute;inset:0;z-index:0}
+#layers{position:absolute;inset:0;z-index:1}
+.cols{z-index:2}
 
 /* ---------- Project layers (full-screen pictures, revealed through a clip-path) ---------- */
 .layer{position:absolute;inset:0;clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);will-change:clip-path;visibility:hidden;color:var(--white)}
 .layer.is-live{visibility:visible}
-.layer .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.6s var(--ease-out)}
-.layer.is-open .media{transform:scale(1)}
-.layer .scrim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;
+.layer .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:0 0;transform:var(--close,none);transition:transform 1.15s cubic-bezier(.6,0,.2,1)}
+/* a hovered column shows a close-up of the same picture; opening pulls back to the whole of it */
+.layer.is-full .media{transform:none}
+.layer .scrim{position:absolute;inset:0;pointer-events:none;opacity:.8;transition:opacity .6s ease;
   /* taste-skill-ignore: neutral scrim over the picture */
-  background:linear-gradient(to top,rgba(10,10,12,.62) 0%,rgba(10,10,12,.18) 38%,rgba(10,10,12,0) 60%), /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
-             linear-gradient(to bottom,rgba(10,10,12,.28) 0%,rgba(10,10,12,0) 22%)} /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
+  background:linear-gradient(to top,rgba(10,10,12,.78) 0%,rgba(10,10,12,.42) 32%,rgba(10,10,12,0) 60%), /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
+             linear-gradient(to bottom,rgba(10,10,12,.55) 0%,rgba(10,10,12,0) 24%)} /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
 .layer.is-open .scrim{opacity:1}
 
 .info{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 4px);width:calc(40% - var(--pad)*2)}
-.info h2{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,5vw,104px);line-height:.95;letter-spacing:-.035em}
-.info .kind{margin-top:14px;font-size:clamp(14px,1vw,17px);font-weight:400;color:rgba(255,255,255,.78)}
+.info h2{font-family:var(--font-display);font-weight:500;font-size:clamp(34px,3.3vw,68px);line-height:1;letter-spacing:-.03em}
+.info .kind{margin-top:12px;font-size:clamp(14px,.92vw,16px);font-weight:400;color:rgba(255,255,255,.78)}
 .info .kind .am{font-size:1.05em;margin-right:.35em;color:#fff}
 .desc{position:absolute;left:calc(40% + var(--pad));bottom:calc(var(--pad) + 8px);width:min(30%,420px);
-  font-size:clamp(15px,1.05vw,19px);line-height:1.5;color:rgba(255,255,255,.62)}
+  font-size:clamp(14px,.92vw,17px);line-height:1.55;color:rgba(255,255,255,.88)}
 .desc b{font-weight:500;color:#fff}
-.view{display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:44px;padding:0 20px;border-radius:22px;
-  background:#fff;color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;transition:gap .3s var(--ease-out),background-color .2s}
-.view:hover,.view:focus-visible{gap:16px}
-.view svg{width:16px;height:16px}
-.layer.is-light .view{background:var(--ink);color:#fff}
+/* scroll cue: a white disc whose arrow keeps dropping; scrolling (or pressing it) opens the case page */
+.view{display:inline-flex;align-items:center;gap:14px;margin-top:22px;color:inherit;font-weight:500;font-size:14px;text-decoration:none}
+.view i{width:60px;height:60px;border-radius:50%;background:#fff;color:#2F3036;display:grid;place-items:center;flex:none;transform:translateY(calc(var(--peek,0)*10px)) scale(calc(1 + var(--peek,0)*.12))}
+.layer.is-open .view i{animation:nudge 1.7s 1s cubic-bezier(.45,0,.3,1) infinite}
+.view i .ic{width:24px;height:24px;stroke-width:3.6}
+@keyframes nudge{0%,55%,100%{translate:0 0}28%{translate:0 10px}78%{translate:0 4px}}
+.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ic .a{fill:var(--ic,currentColor);stroke:none}
 .nav{display:block;margin-bottom:6px}
 .nav a{text-decoration:none;font-weight:500;margin-left:18px}
 .wipe{position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--w,var(--ink));clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
 html.wiping .wipe{clip-path:none}
-.detail{position:absolute;right:var(--pad);top:50%;width:clamp(88px,7.4vw,132px);aspect-ratio:1;border-radius:50%;
-  overflow:hidden;transform:translateY(-50%);outline:3px solid rgba(255,255,255,.9);outline-offset:0}
-.detail img{width:100%;height:100%;object-fit:cover;display:block}
-.detail.icon{background:#FDE3DD;display:grid;place-items:center}
-.detail.icon svg{width:56%;height:56%}
+.detail{position:absolute;right:var(--pad);top:50%;width:clamp(84px,6.4vw,124px);aspect-ratio:1;border-radius:50%;background:#fff;color:#2F3036;
+  display:grid;place-items:center;transform:translateY(-50%)}
+.detail .ic{width:58%;height:58%;stroke-width:2}
 
 /* entrance of the open state: title, then line, then text, then detail */
 .info h2,.info .kind,.desc,.detail{opacity:0;translate:0 22px;transition:opacity .5s ease,translate .7s var(--ease-out)}
@@ -86,25 +87,32 @@ html.wiping .wipe{clip-path:none}
 /* ---------- Column hit areas + labels ---------- */
 .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--cols),1fr)}
 .col{position:relative;height:100%;text-align:left;outline-offset:-6px}
-.col .label{position:absolute;left:var(--pad);bottom:var(--pad);display:block;mix-blend-mode:difference;color:#fff}
-.col .label strong{display:block;font-weight:500;font-size:clamp(13px,.95vw,16px);line-height:1.3}
-.col .label span{display:block;font-weight:400;font-size:clamp(12px,.82vw,14px);line-height:1.35;opacity:.6}
-.col .tab{position:absolute;left:var(--pad);bottom:calc(var(--pad) + clamp(46px,3.2vw,54px));width:26px;height:7px;
-  border-radius:5px 9px 0 0;background:var(--c);transform-origin:left bottom;transition:transform .5s var(--ease-out)}
-.col:hover .tab,.col:focus-visible .tab{transform:scaleX(1.9)}
+.col .label{position:absolute;left:var(--pad);bottom:var(--pad);display:block}
+.label strong{display:block;font-weight:500;font-size:clamp(13px,.95vw,16px);line-height:1.3}
+.label span{display:block;font-weight:400;font-size:clamp(12px,.82vw,14px);line-height:1.35;opacity:.8}
+.label .ic{width:clamp(26px,1.9vw,34px);height:auto;margin:0 0 12px -2px;transform-origin:left bottom;transition:transform .5s var(--ease-out)}
 body.is-open .cols{pointer-events:none}
-body.is-open .col .label,body.is-open .col .tab{opacity:0;transition:opacity .25s}
-.col .label,.col .tab{transition:opacity .4s ease .2s,transform .5s var(--ease-out)}
+body.is-open .col .label,.layer.is-open .chrome .label{opacity:0;transition:opacity .25s}
+.col .label{transition:opacity .4s ease .2s,transform .5s var(--ease-out)}
 
 /* ---------- Fixed chrome ---------- */
-.mast{position:absolute;top:var(--pad);left:calc(40% + var(--pad));z-index:6;mix-blend-mode:difference;color:#fff;pointer-events:none}
-.mast h1{font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.1vw,60px);line-height:.98;letter-spacing:-.03em}
-.mast h1 span{display:block;opacity:.52}
-.brand{position:absolute;top:var(--pad);left:var(--pad);z-index:6;mix-blend-mode:difference;color:#fff;font-weight:500;font-size:15px;text-decoration:none}
-.contact{position:absolute;top:var(--pad);right:var(--pad);z-index:6;mix-blend-mode:difference;color:#fff;text-align:right;font-size:15px;line-height:1.45}
+.mast{position:absolute;top:var(--pad);left:calc(40% + var(--pad));z-index:6;pointer-events:none}
+.mast h1,.mast div{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,1.75vw,38px);line-height:.98;letter-spacing:-.03em}
+.mast b,.mast span{display:block;font-weight:500}.mast span{opacity:.72}
+.brand{position:absolute;top:var(--pad);left:var(--pad);z-index:6;font-weight:500;font-size:15px;text-decoration:none}
+.contact{position:absolute;top:var(--pad);right:var(--pad);z-index:6;text-align:right;font-size:15px;line-height:1.45}
 .contact a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:transparent;transition:text-decoration-color .3s}
 .contact a:hover,.contact a:focus-visible{text-decoration-color:currentColor}
-.contact .city{opacity:.6}
+.contact .city{opacity:.8}
+/* The header is drawn once in ink on the paper and once in white inside every picture, cut by the same slanted edge,
+   so it always reads. The real links lie on top, invisible, and carry the clicks and the focus ring. */
+.real,.real a{color:transparent}.real{z-index:8}
+.real a:hover,.real a:focus-visible{text-decoration-color:var(--rc,var(--f1))}
+.under{position:absolute;inset:0;z-index:0;pointer-events:none}
+.under .label{position:absolute}
+.col .label{color:transparent}
+.layer .chrome{position:absolute;inset:0;pointer-events:none;color:#fff}.layer.is-light .chrome{color:var(--ink)}
+.chrome .label{position:absolute;bottom:var(--pad)}
 
 .back{position:absolute;right:var(--pad);bottom:var(--pad);z-index:7;width:52px;height:52px;border-radius:50%;
   display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85); /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
@@ -112,7 +120,7 @@ body.is-open .col .label,body.is-open .col .tab{opacity:0;transition:opacity .25
 body.is-open .back{opacity:1;pointer-events:auto;transform:scale(1);transition-delay:.35s}
 .back:hover{background:rgba(255,255,255,.16)}
 .back:active{transform:scale(.94)}
-.back svg{width:18px;height:18px}
+.back svg{width:22px;height:22px}
 
 .pager{position:absolute;right:calc(var(--pad) + 68px);bottom:calc(var(--pad) + 14px);z-index:7;display:flex;gap:18px;color:#fff;
   font-size:14px;opacity:0;pointer-events:none;transition:opacity .35s ease}
@@ -125,51 +133,54 @@ body.is-open .pager{opacity:1;pointer-events:auto;transition-delay:.45s}
 .layer.is-light .scrim{background:linear-gradient(to top,rgba(244,241,234,.85) 0%,rgba(244,241,234,.3) 34%,rgba(244,241,234,0) 55%)} /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
 .layer.is-light .info .kind{color:rgba(47,48,54,.75)}
 .layer.is-light .info .kind .am{color:var(--ink)}
-.layer.is-light .desc{color:rgba(47,48,54,.62)}
+.layer.is-light .desc{color:rgba(47,48,54,.85)}
 .layer.is-light .desc b{color:var(--ink)}
 body.on-light .back{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(47,48,54,.7)} /* taste-skill-ignore: photo scrim / 1.5px ring on a round button */
 body.on-light .back:hover{background:rgba(47,48,54,.08)}
 body.on-light .pager{color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+@media (max-width:1024px){.contact .em,.contact br,.contact .city{display:none}}
 /* ---------- Phone: columns become rows that open from the left ---------- */
 @media (max-width:760px){
   .cols{grid-template-columns:1fr;grid-template-rows:repeat(var(--cols),1fr)}
   .col .label{bottom:12px}
-  .col .tab{bottom:calc(12px + 44px)}
   .mast{left:auto;right:var(--pad);text-align:right}
-  .mast h1{font-size:24px}
+  .mast h1,.mast div{font-size:24px}
   body.is-open .mast,body.is-open .brand{opacity:0;transition:opacity .3s}
-  .contact{top:auto;bottom:auto;display:none}
-  .info{width:auto;right:var(--pad);bottom:180px}
-  .info h2{font-size:44px}
-  .desc{left:var(--pad);width:auto;right:90px;bottom:var(--pad);font-size:15px}
+  body.is-open .contact{display:none}
+  .contact{top:calc(var(--pad) + 58px)}.contact .nav{font-size:15px}
+  .info{width:auto;right:var(--pad);bottom:auto;top:52%}
+  .info h2{font-size:36px}
+  .label .ic{width:24px;margin-bottom:6px}
+  .desc{left:var(--pad);width:auto;right:90px;bottom:var(--pad);font-size:14px}
   .detail{top:var(--pad);transform:none;width:76px}
   .pager{right:var(--pad);bottom:auto;top:calc(var(--pad) + 96px)}
 }
 @media (prefers-reduced-motion:reduce){
   .layer .media{transition:none;transform:none}
   .info h2,.info .kind,.desc,.detail{translate:0 0}
+  .layer.is-open .view i{animation:none}
 }
 </style>
 </head>
 <body>
 <div class="wipe" aria-hidden="true"></div>
 <main class="stage" id="stage">
-  <a class="brand" href="./">Solson Designs</a>
-
-  <header class="mast">
-    <h1>Tebibu Solomon <span>Polymath Designer</span></h1>
-  </header>
-
-  <p class="contact">
-    <span class="nav"><a href="about.html" data-wipe="#2F3036">About</a><a href="contact.html" data-wipe="#2F3036">Contact</a></span>
-    <a href="mailto:tebibusolomon251@gmail.com?subject=Hello%20Tebibu">tebibusolomon251@gmail.com</a><br>
-    <span class="city">Addis Ababa, Ethiopia</span>
-  </p>
+  <div class="under" id="under" aria-hidden="true"></div>
 
   <!-- project layers are written here by the script from PROJECTS -->
   <div id="layers"></div>
+
+  <div class="chrome-real">
+    <a class="brand real" href="./">Solson Designs</a>
+    <header class="mast real"><h1><b>Tebibu Solomon</b><span>Polymath Designer</span></h1></header>
+    <p class="contact real">
+      <span class="nav"><a href="about.html" data-wipe="#2F3036">About</a><a href="contact.html" data-wipe="#2F3036">Contact</a></span>
+      <a class="em" href="mailto:tebibusolomon251@gmail.com?subject=Hello%20Tebibu">tebibusolomon251@gmail.com</a><br>
+      <span class="city">Addis Ababa, Ethiopia</span>
+    </p>
+  </div>
 
   <nav class="cols" id="cols" aria-label="Projects"></nav>
 
@@ -177,8 +188,7 @@ body.on-light .pager{color:var(--ink)}
     <button type="button" id="prev">Previous</button>
     <button type="button" id="next">Next</button>
   </div>
-  <button class="back" id="back" type="button" aria-label="Back to all projects">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  <button class="back" id="back" type="button" aria-label="Back to all projects"><svg class="ic" viewBox="0 0 48 48" style="stroke-width:3.4" aria-hidden="true"><path d="M39 24H9M20.5 12.5 9 24l11.5 11.5"/></svg>
   </button>
   <p class="sr" aria-live="polite" id="live"></p>
 </main>
@@ -187,51 +197,56 @@ body.on-light .pager{color:var(--ink)}
 /* ==================================================================
    PROJECTS: the only thing to edit when adding or changing work.
    Copy comes from 00 CLAUDE CODE HANDOFF/03_CONTENT.md.
+   close: the close-up shown on hover: [zoom, focus x, focus y] as fractions of the picture.
    Years are confirmed and shown on the case pages (work/*.html), not in the columns.
    ================================================================== */
 const PROJECTS = [
-  { id:'sit', label:'SIT Identity', kind:'Branding', colour:'var(--f1)',
+  { id:'sit', close:[2.1, 0.49, 0.2], label:'SIT Identity', kind:'Branding', colour:'var(--f1)',
     title:'SIT Brand Identity',
     sub:'Brand identity · Shaggar Institute of Technology',
     lead:'One mark, four readings:',
     text:'a sun lighting a sea, a star in the making, a book opened for all, and rivers converging into one. A logo family in three languages, six colours, a pattern and the campus applications.',
-    media:{ type:'image', src:'assets/sit.jpg', alt:'Campus building with the SIT mark above the entrance' },
-    detail:{ src:'assets/sit-detail.jpg', alt:'The SIT logomark' } },
+    media:{ type:'image', src:'assets/sit.jpg', alt:'Campus building with the SIT mark on the gable' },
+    detail:'The SIT logomark' },
 
-  { id:'getlinked', label:'Getlinked', kind:'UI design', colour:'var(--f2)', light:true,
+  { id:'getlinked', close:[1.9, 0.5, 0.41], label:'Getlinked', kind:'UI design', colour:'var(--f2)', light:true,
     title:'Getlinked',
     sub:'Icon system & UI · Ethiopian professionals network',
     lead:'24 icons drawn from everyday Ethiopian objects,',
     text:'from the gojo bet and the jebena to buna and the mesob, each with its own tap animation. Plus the interface, link previews and favicon set.',
     media:{ type:'video', src:'assets/getlinked.mp4', poster:'assets/getlinked-poster.jpg', alt:'Getlinked icon motion film' },
-    detail:{ icon:'<svg viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.122) translate(-10.875 -12.75)"><path d="M7 15.5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M10.7 10.7L11 5h2l.3 5.7M10.2 5h3.6M7.6 13.4L4.2 10.2M13.2 7.4c4.2 0 5.6 3.8 3.2 5.8" fill="none" stroke="#EE402F" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"/></g></svg>', alt:'Messages icon drawn as a jebena' } },
+    detail:'Messages icon drawn as a jebena' },
 
-  { id:'tegur', label:'Tegur', kind:'Fashion', colour:'var(--f3)',
+  { id:'tegur', close:[1.25, 0.43, 0.33], label:'Tegur', kind:'Fashion', colour:'var(--f3)',
     title:'Tegur',
     am:'ጠጉር',   /* spelling confirmed by Tebibu */
     sub:'Tee collection · African Mosaïque × Solson Designs',
     lead:'Four Ethiopian hairstyles, each drawn in a single line',
-    text:'and embroidered in gold thread: Gofere, Clay Braid, Albaso and Gufta, with a bilingual logotype and a ten-post launch campaign.',
+    text:'and embroidered in gold thread: Gofere, Clay Braid, Albaso and Gufta, under a bilingual logotype.',
     media:{ type:'image', src:'assets/tegur.jpg', alt:'Two single-line hairstyle portraits embroidered on a grey tee' },
-    detail:{ src:'assets/tegur-detail.jpg', alt:'Embroidery close-up' } },
+    detail:'Gofere portrait, drawn as an icon' },
 
-  { id:'studio', label:'My Studio', kind:'Interior & furniture', colour:'var(--f4)',
+  { id:'studio', start:6.2, close:[1.5, 0.525, 0.64], label:'My Studio', kind:'Interior & furniture', colour:'var(--f4)',
     title:'My Studio',
     am:'የጥበብ በዓት',
     sub:'Interior & furniture · Addis Ababa',
     lead:'One 3.8 × 4 m room, five zones, no walls between them.',
     text:'The desk becomes the bed, so the room holds one mode at a time. Documented in the series I Made My Own Furniture.',
     media:{ type:'video', src:'assets/studio.mp4', poster:'assets/studio-poster.jpg', alt:'Axonometric animation of the studio furnishing itself' },
-    detail:{ src:'assets/studio-detail.jpg', alt:'The begena in the reading nook' } },
+    detail:'The begena' },
 
-  { id:'dormitory', label:'SIT Dormitory', kind:'Architecture', colour:'var(--f5)',
+  { id:'dormitory', close:[2, 0.7, 0.42], label:'SIT Dormitory', kind:'Architecture', colour:'var(--f5)',
     title:'SIT Dormitory',
     sub:'Architecture · Koye Feche, Shaggar City',
     lead:'Housing for 1,020 students in three G+4 buildings.',
     text:'Sawtooth balconies turn the windows away from the low south-west sun at 9° North; 8 m bridges link the wings.',
     media:{ type:'image', src:'assets/dormitory.jpg', alt:'Aerial render of the dormitory building beside the campus road' },
-    detail:{ src:'assets/dormitory-detail.jpg', alt:'Bunk bed and desk unit, 205 cm' } }
+    detail:'The bunk with its desk below' }
 ];
+
+/* ICONS:start, written by build/pages.mjs from build/pages/icons.mjs */
+const ICONS = {"down":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M24 9v30M12.500 27.500 24 39l11.500-11.500\"/></svg>","left":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M39 24H9M20.500 12.500 9 24l11.500 11.500\"/></svg>","sit":{"kind":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path class=\"a\" d=\"M8 39h32v4H8z\"/><path d=\"M19.5 5h9a3 3 0 0 1 2.9 3.8l-2.2 8.6c-.9 3.5 1 6 4.4 6.6H35a5 5 0 0 1 5 5v5H8v-5a5 5 0 0 1 5-5h1.4c3.4-.6 5.3-3.1 4.4-6.6l-2.2-8.6A3 3 0 0 1 19.5 5Z\"/></svg>","object":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><svg x=\"2\" y=\"8.2\" width=\"44\" height=\"31.7\" viewBox=\"272 390 416 300\"><path style=\"fill:#02272F;stroke:none\" d=\"M 639.582031 557.410156 L 539.039062 557.410156 L 627.402344 469.054688 L 610.058594 451.71875 C 600.496094 442.15625 584.941406 442.15625 575.378906 451.71875 L 504.472656 522.613281 L 504.472656 421.910156 C 504.472656 408.390625 493.476562 397.390625 479.953125 397.390625 C 473.40625 397.390625 467.25 399.941406 462.609375 404.570312 C 457.980469 409.207031 455.433594 415.367188 455.433594 421.910156 L 455.433594 522.847656 L 383.757812 451.167969 C 374.195312 441.605469 358.632812 441.605469 349.070312 451.167969 L 331.738281 468.511719 L 420.636719 557.410156 L 319.542969 557.410156 C 306.023438 557.410156 295.023438 568.410156 295.023438 581.933594 L 295.023438 606.453125 L 406.875 606.445312 L 417.152344 605.007812 C 432.734375 602.8125 446.886719 595.734375 458.085938 584.546875 C 469.300781 573.324219 476.375 559.152344 478.546875 543.5625 L 479.535156 536.507812 L 480.527344 543.554688 C 485.011719 575.261719 510.273438 600.527344 541.964844 604.996094 L 552.324219 606.453125 L 664.105469 606.453125 L 664.105469 581.933594 C 664.105469 568.410156 653.105469 557.410156 639.582031 557.410156 \"/><path style=\"fill:#FE5823;stroke:none\" d=\"M 552.675781 605.496094 L 552.324219 605.453125 L 406.734375 605.457031 L 402.894531 605.988281 L 417.015625 607.976562 C 432.382812 610.132812 446.339844 617.105469 457.378906 628.144531 C 468.421875 639.183594 475.394531 653.144531 477.546875 668.511719 L 479.535156 682.605469 L 481.519531 668.511719 C 483.675781 653.144531 490.648438 639.183594 501.6875 628.144531 C 512.734375 617.101562 526.707031 610.125 542.105469 607.96875 L 556.171875 605.996094 Z M 552.675781 605.496094 \"/></svg></svg>"},"getlinked":{"kind":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect class=\"a\" x=\"12\" y=\"14\" width=\"10\" height=\"9\" rx=\"2.5\"/><path d=\"M22.5 37H11a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v9M27.5 15.5H36M12 29.5h9M27 25.5l15.5 6-6.6 2.6-2.7 6.4Z\"/></svg>","object":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle class=\"a\" cx=\"24.500\" cy=\"31\" r=\"4\"/><path d=\"M14.500 31a10 10 0 1 0 20 0a10 10 0 1 0-20 0M21.900 21.400 22.500 10h4l.6 11.400M20.500 10h8M15.700 26.500 8 20M27 14.800c8.400 0 11.200 7.200 6.400 11.200\" transform=\"translate(-.5 -.5)\"/></svg>"},"tegur":{"kind":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><g class=\"a\"><circle cx=\"18.6\" cy=\"22.5\" r=\"1.7\"/><circle cx=\"22.2\" cy=\"22.5\" r=\"1.7\"/><circle cx=\"25.8\" cy=\"22.5\" r=\"1.7\"/><circle cx=\"29.4\" cy=\"22.5\" r=\"1.7\"/></g><path d=\"M17 7 5.5 13.2l3.4 9.6 4.9-1.7V41h20.4V21.1l4.9 1.7 3.4-9.6L31 7c-.8 3.4-3.6 5.4-7 5.4S17.800 10.400 17 7Z\"/></svg>","object":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle class=\"a\" cx=\"24\" cy=\"17.200\" r=\"2.300\"/><path d=\"M12.200 34.500A17.500 17.500 0 1 1 35.800 34.500M24 11.500c-6.400 0-10 4.200-10 10.200 0 8.600 5.400 19.800 10 19.800s10-11.200 10-19.800c0-6-3.600-10.200-10-10.200ZM24 21.500V30.500h-3.400M17.600 24.500h2.700M27.700 24.500h2.700\"/></svg>"},"studio":{"kind":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path class=\"a\" d=\"M20.500 8h7v17h-7z\"/><path d=\"M13.500 5v37M34.500 5v37M13.500 8h21M10 25h28M13.500 34h21\"/></svg>","object":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path class=\"a\" d=\"M17.500 34h13v4h-13z\"/><path d=\"M12.500 26h23l1.500 16.500H11ZM14.500 26 11 5.500M33.500 26 37 5.500M7 8.500h34M19.500 8.500V32.500M24 8.500V32.500M28.500 8.500V32.500\"/></svg>"},"dormitory":{"kind":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path class=\"a\" d=\"M17 32h7v10h-7z\"/><path d=\"M5 42h38M10 42V8h21v34M31 10l8 4.5V20h-8l8 4.5V30h-8l8 4.5V42M16 15.5h3M22.5 15.5h3M16 23.5h3M22.5 23.5h3\"/></svg>","object":"<svg class=\"ic \" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path class=\"a\" d=\"M12.500 11.500h23v6h-23z\"/><path d=\"M8.500 6v36M39.500 6v36M8.500 17.500h31M16 17.500V42M8.500 26H16M8.500 34H16M22.500 29.500h17M22.500 29.500V42\"/></svg>"}};
+/* ICONS:end */
 
 /* ==================================================================
    Column gallery engine
@@ -257,6 +272,10 @@ const PROJECTS = [
   };
 
   /* ---------- build DOM ---------- */
+  const chrome = i => { const p = PROJECTS[i]; return `<span class="brand">Solson Designs</span><div class="mast"><div><b>Tebibu Solomon</b><span>Polymath Designer</span></div></div>
+    <p class="contact"><span class="nav"><a>About</a><a>Contact</a></span><span class="em">tebibusolomon251@gmail.com</span><br><span class="city">Addis Ababa, Ethiopia</span></p>${p ? `<span class="label" style="--ic:${p.colour}">${ICONS[p.id].kind}<strong>${p.label}</strong><span>${p.kind}</span></span>` : ''}`; };
+  document.getElementById('under').innerHTML = chrome(-1) + PROJECTS.map(p => `<span class="label" style="--ic:${p.colour}">${ICONS[p.id].kind}<strong>${p.label}</strong><span>${p.kind}</span></span>`).join('');
+  const baseLabels = [...document.querySelectorAll('#under .label')];
   const layers = PROJECTS.map((p, i) => {
     const el = document.createElement('section');
     el.className = 'layer' + (p.light ? ' is-light' : '');
@@ -264,25 +283,22 @@ const PROJECTS = [
     el.setAttribute('aria-label', p.title);
     const m = p.media;
     const media = m.type === 'video'
-      ? `<video class="media" src="${m.src}" poster="${m.poster}" muted loop playsinline preload="metadata" aria-label="${m.alt}"></video>`
+      ? `<video class="media" src="${m.src}" poster="${m.poster}" muted loop playsinline preload="none" aria-label="${m.alt}"></video>`
       : `<img class="media" src="${m.src}" alt="${m.alt}" ${i ? 'loading="lazy"' : ''} decoding="async">`;
-    const det = p.detail.icon
-      ? `<figure class="detail icon" role="img" aria-label="${p.detail.alt}">${p.detail.icon}</figure>`
-      : `<figure class="detail"><img src="${p.detail.src}" alt="${p.detail.alt}" loading="lazy"></figure>`;
-    el.innerHTML = `${media}<div class="scrim"></div>
+    const det = `<figure class="detail" role="img" aria-label="${p.detail}" style="--ic:${p.colour}">${ICONS[p.id].object}</figure>`;
+    el.innerHTML = `${media}<div class="scrim"></div><div class="chrome" aria-hidden="true">${chrome(i)}</div>
       <div class="info"><h2>${p.title}</h2><p class="kind">${p.am ? `<span class="am" lang="am">${p.am}</span>` : ''}${p.sub}</p></div>
       <div class="desc"><p><b>${p.lead}</b> ${p.text}</p>
-        <a class="view" href="work/${p.id}.html" data-wipe="${p.colour}" tabindex="-1">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>${det}`;
+        <a class="view" href="work/${p.id}.html" data-wipe="${p.colour}" tabindex="-1" aria-label="View project: ${p.title}"><i aria-hidden="true">${ICONS.down}</i><span>Scroll to view the project</span></a></div>${det}`;
     layersEl.appendChild(el);
-    return { el, video: el.querySelector('video'), p: new Float32Array(N), tw: new Array(N).fill(null), origin: i, z: 1 };
+    return { el, media: el.querySelector('.media'), video: el.querySelector('video'), p: new Float32Array(N), tw: new Array(N).fill(null), origin: i, z: 1 };
   });
 
   const cols = PROJECTS.map((p, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'col';
-    b.style.setProperty('--c', p.colour);
     b.setAttribute('aria-label', `Open ${p.title}`);
-    b.innerHTML = `<i class="tab" aria-hidden="true"></i><span class="label"><strong>${p.label}</strong><span>${p.kind}</span></span>`;
+    b.innerHTML = `<span class="label"><strong>${p.label}</strong><span>${p.kind}</span></span>`;
     colsEl.appendChild(b);
     return b;
   });
@@ -337,7 +353,23 @@ const PROJECTS = [
     L.el.classList.toggle('is-live', any);
     if (L.video) { if (any && L.video.paused) L.video.play().catch(()=>{}); if (!any && !L.video.paused) L.video.pause(); }
   }
-  addEventListener('resize', () => layers.forEach(paint));
+  // where the close-up sits: the focus point lands in the middle of the project's own column, and the picture always covers the screen
+  function frameUp(L, i) {
+    const W = innerWidth, H = innerHeight, m = L.media, [s, fx, fy] = PROJECTS[i].close;
+    const ar = (m.naturalWidth || m.videoWidth || 16) / (m.naturalHeight || m.videoHeight || 9), dw = Math.max(W, H * ar), dh = dw / ar;
+    const px = (W - dw) / 2 + fx * dw, py = (H - dh) / 2 + fy * dh;
+    const cx = phone() ? W * .62 : (i + .5) / N * W, cy = phone() ? (i + .5) / N * H : H * .47;
+    const cl = (v, S) => Math.min(0, Math.max(S - S * s, v));
+    m.style.setProperty('--close', `translate(${cl(cx - s * px, W)}px,${cl(cy - s * py, H)}px) scale(${s})`);
+    for (const lb of [L.el.querySelector('.chrome .label'), baseLabels[i]]) {
+      lb.style.left = phone() ? 'var(--pad)' : `calc(${i / N * 100}% + var(--pad))`;
+      lb.style.bottom = phone() ? `${(N - 1 - i) / N * H + 12}px` : 'var(--pad)';
+    }
+  }
+  layers.forEach((L, i) => { frameUp(L, i); L.media.addEventListener(L.video ? 'loadedmetadata' : 'load', () => frameUp(L, i)); });
+  // a film may start part-way in, so the first hover shows the furnished room rather than an empty floor
+  layers.forEach((L, i) => { const t = PROJECTS[i].start; if (t && L.video) L.video.addEventListener('loadedmetadata', () => { L.video.currentTime = t; }, { once: true }); });
+  addEventListener('resize', () => layers.forEach((L, i) => { frameUp(L, i); paint(L); }));
 
   /* ---------- states ---------- */
   let openIdx = -1, hoverIdx = -1, busyUntil = 0, kb = false;
@@ -358,7 +390,7 @@ const PROJECTS = [
   }
 
   function open(i, fromIdx = -1) {
-    const L = layers[i]; L.origin = i; lift(L);
+    const L = layers[i]; L.origin = i; lift(L); L.el.classList.add('is-full');
     for (let c = 0; c < N; c++) tween(L, c, 1, T.open, Math.abs(c - i) * T.stagger);
     const done = T.open + (N - 1) * T.stagger;
     busyUntil = performance.now() + 250;
@@ -370,7 +402,7 @@ const PROJECTS = [
     setTimeout(() => { if (openIdx === i) L.el.classList.add('is-open'); }, reduce ? 0 : 420);
     if (fromIdx >= 0) setTimeout(() => {           // previous project sits underneath; clear it once covered
       const F = layers[fromIdx]; if (openIdx === fromIdx) return;
-      F.el.classList.remove('is-open'); F.el.setAttribute('aria-hidden', 'true');
+      F.el.classList.remove('is-open', 'is-full'); F.el.setAttribute('aria-hidden', 'true');
       for (let c = 0; c < N; c++) { F.tw[c] = null; F.p[c] = 0; } paint(F);
     }, reduce ? 0 : done);
     live.textContent = `${PROJECTS[i].title}. ${PROJECTS[i].sub}`;
@@ -380,7 +412,7 @@ const PROJECTS = [
   function close() {
     if (openIdx < 0) return;
     const i = openIdx, L = layers[i];
-    L.el.classList.remove('is-open');
+    L.el.classList.remove('is-open', 'is-full');
     L.el.setAttribute('aria-hidden', 'true');
     const v = L.el.querySelector('.view'); if (v) v.tabIndex = -1;
     document.body.classList.remove('is-open');
@@ -416,16 +448,34 @@ const PROJECTS = [
   addEventListener('keydown', e => {
     if (openIdx < 0) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); }
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); }
-    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); enter(); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); close(); }
   });
-  // swipe between projects on a phone
+  // scrolling: down goes into the open project, up goes back to the columns. The next page's colour rises with the wheel, so you see it coming.
+  let pull = 0, rest = 0, gone = false;
+  const show = v => { const L = layers[openIdx]; if (L) L.el.style.setProperty('--peek', v); if (window.sitePeek && openIdx >= 0) window.sitePeek(v, PROJECTS[openIdx].colour); };
+  const enter = () => { gone = true; layers[openIdx].el.querySelector('.view').click(); setTimeout(() => { gone = false; pull = 0; }, 2500); };
+  function relax() { if (gone) return; pull *= .8; if (Math.abs(pull) < .01) pull = 0; show(Math.max(0, pull)); if (pull) rest = setTimeout(relax, 16); }
+  function drag(d) {
+    if (gone || performance.now() < busyUntil + 500) return;
+    clearTimeout(rest); pull = Math.max(-1, Math.min(1, pull + d)); show(Math.max(0, pull));
+    if (pull >= 1) enter(); else if (pull <= -1) { pull = 0; close(); busyUntil = performance.now() + 600; } else rest = setTimeout(relax, 260);
+  }
+  addEventListener('wheel', e => {
+    const d = e.deltaMode ? e.deltaY * 32 : e.deltaY;
+    if (openIdx >= 0) drag(d / 300); else if (d > 0 && hoverIdx >= 0 && performance.now() > busyUntil + 500) open(hoverIdx);
+  }, { passive: true });
+  // phone: swipe sideways between projects, up into the project, down back to the list
   let sx = 0, sy = 0;
   addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => { if (openIdx >= 0 && !gone) { clearTimeout(rest); pull = Math.max(0, Math.min(.95, (sy - e.touches[0].clientY) / 160)); show(pull); } }, { passive: true });
   addEventListener('touchend', e => {
-    if (openIdx < 0) return;
+    if (openIdx < 0 || gone) return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { relax(); step(dx < 0 ? 1 : -1); }
+    else if (dy < -80) enter(); else if (dy > 100) close(); else relax();
   }, { passive: true });
 
   /* ---------- opening sequence: each folder lifts once, in turn ---------- */
@@ -447,6 +497,6 @@ const PROJECTS = [
   });
 })();
 </script>
-<script src="js/site.js" defer></script>
+<script src="js/site.js"></script>
 </body>
 </html>

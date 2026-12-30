@@ -1,0 +1,61 @@
+/* Getlinked: the product's own surface. Warm white, white tiles with 24% corners, clay and one red. */
+.pg-getlinked{--paper:#F8F4EF;--clay:#886463;--red:#EE402F;--redt:#C8321F;--ink:#1C1716;--ink-2:#6E504F;background:#F8F4EF}
+.pg-getlinked h2,.pg-getlinked h3{font-weight:700}
+.pg-getlinked figcaption{margin-top:14px;color:var(--ink-2)}
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+.hero video{width:100%;height:80svh;object-fit:cover;background:#F8F4EF}
+.hero .t{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gap);align-items:end;padding-bottom:clamp(24px,3vw,48px);margin-top:auto}
+.hero h1{font-weight:700}
+.hero p{max-width:34ch}
+.say{padding-block:var(--gapy)}
+.big{font:700 clamp(30px,3.6vw,64px)/1.04 var(--font-display);letter-spacing:-.035em;max-width:16em}
+.big em{font-style:normal;color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,72px);margin-top:clamp(28px,3.2vw,56px)}
+.cols dl{display:grid;gap:14px}.cols dt{font-weight:600;color:var(--redt);font-size:13.5px}.cols dd{line-height:1.45}
+.board{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,56px);padding:0 var(--pad);align-items:start}
+.stage{position:sticky;top:clamp(20px,8svh,90px)}
+.key{aspect-ratio:1.25;background:#fff;border-radius:clamp(28px,4vw,64px);display:grid;place-items:center;cursor:pointer;box-shadow:0 40px 70px -40px rgba(110,60,45,.35)}
+.key .gl-icon{width:44%}
+.cap{padding:26px 4px 0;min-height:0}
+.fn{color:var(--redt);font-weight:500;margin-top:10px}.cap p:last-child{max-width:36ch;margin-top:8px}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,.8vw,14px)}
+.keys button{aspect-ratio:1.05;background:#fff;border-radius:clamp(16px,1.8vw,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12%;transition:background-color .25s,transform .2s;padding:4px}
+.keys button:hover{background:#FDE3DD}.keys button:active{transform:scale(.96)}
+.keys button[aria-pressed=true]{background:#FDE3DD}
+.keys .gl-icon{width:36%}.keys span{font-size:clamp(11px,.8vw,14px);font-weight:500}
+.spec{grid-column:1/-1;padding:10px 0 0;color:var(--ink-2);font-size:15px}
+.win{position:relative;border-radius:clamp(10px,1vw,18px);overflow:hidden;background:#fff}
+.product{background:#fff;color:var(--ink);padding-block:var(--gapy);margin-block:var(--gapy);transition:background-color .6s,color .6s}
+.product[data-on=dark]{background:#1C1716;color:#F7F3F0}
+.top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.top p{margin-top:10px}
+.sw{display:flex;border-radius:99px;box-shadow:inset 0 0 0 1.5px currentColor;padding:5px}
+.sw button{height:40px;padding:0 20px;border-radius:99px;font-weight:500;font-size:14px}
+.sw [aria-pressed=true]{background:var(--red);color:#1C1716}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,52px) var(--gap);margin-top:clamp(24px,2.6vw,44px)}
+.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}
+.cards figure{display:flex;flex-direction:column}
+.cards .win{border:1px solid rgba(136,100,99,.28);aspect-ratio:16/10}.cards .desk{aspect-ratio:4/3}.cards .c8 .win,.cards .c8+.ph .desk{aspect-ratio:auto;height:clamp(300px,37vw,720px)}
+.cards .win .l,.cards .win .d{position:absolute;inset:0}
+.cards .win img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:object-position 1.6s cubic-bezier(.4,0,.2,1)}
+.cards figure:hover .win img{object-position:50% 100%}
+.cards .d{position:absolute;inset:0;clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);transition:clip-path .8s var(--ease)}
+[data-on=dark] .cards .d{clip-path:polygon(0 0,100% -20%,100% 100%,0 100%)}
+/* phones stand on a tinted ground and are cut at its edge */
+.desk{position:relative;overflow:hidden;border-radius:clamp(10px,1vw,18px);background:#F3E6DF;display:grid;justify-items:center;align-items:start;padding-top:clamp(18px,2.2vw,40px);transition:background-color .6s}
+[data-on=dark] .desk{background:#2C2422}
+.phone{position:relative;width:min(62%,330px);border-radius:clamp(18px,1.8vw,32px);overflow:hidden;border:clamp(4px,.4vw,6px) solid #2A2321;background:#2A2321;transition:transform .9s var(--ease)}
+.phone img{width:100%}.cards figure:hover .phone{transform:translateY(-14px)}
+.pg-getlinked .cards figcaption{color:inherit;margin-top:14px}.cards figcaption p{opacity:.78;max-width:44ch;margin-top:3px}
+.share{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4vw,64px) var(--gap);padding-bottom:var(--gapy);align-items:end}
+.share figure img{width:100%}.share .rise{border-radius:clamp(10px,1.2vw,20px);overflow:hidden}
+.share{align-items:start}.share .tx{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,72px);align-items:center}.share h2 .am{color:var(--redt);font-size:1.1em;letter-spacing:0}.share .tx p{margin-top:12px}
+.share .a,.share .b{grid-column:span 5}.share .c{grid-column:span 2}
+.fav{display:flex;align-items:center;gap:16px}.fav img{flex:none}.fav img:last-child{border-radius:26px}
+@media (max-width:1024px){.hero .t,.cols{grid-template-columns:minmax(0,1fr)}.hero video{height:64svh}.share .tx{grid-template-columns:minmax(0,1fr)}.cards .c8,.cards .c4.ph{grid-column:span 6}.cards .c8{grid-column:1/-1}.cards .c8 .win{height:auto;aspect-ratio:16/10}.keys{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+  .board{grid-template-columns:minmax(0,1fr)}.stage{top:0;z-index:2;background:var(--paper);padding:16px 0 10px;display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:center;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+  .cap{padding:0;min-height:0}.cap h2{font-size:22px}.cap p{font-size:14px;line-height:1.4}.fn{margin-top:4px}.key{aspect-ratio:1}
+  .keys{grid-template-columns:repeat(3,minmax(0,1fr))}.keys span{font-size:12px}
+  .cards .c6,.cards .c4.ph{grid-column:1/-1}.cards .c8+.ph .desk{height:auto;aspect-ratio:4/3}.share .a,.share .b{grid-column:1/-1}.share .c{grid-column:span 6}
+}

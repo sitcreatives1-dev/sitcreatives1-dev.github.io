@@ -1,0 +1,8 @@
+/* All fonts are served from ../fonts, so nothing depends on Google. "Ethiopic Abay" is used when it is installed on the visitor's computer. */
+@font-face{font-family:Urbanist;src:url("../fonts/Urbanist-1.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Poppins;src:url("../fonts/Poppins-2.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Poppins;src:url("../fonts/Poppins-3.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url("../fonts/Poppins-4.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url("../fonts/Poppins-5.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Ethiopic Abay";src:local("Ethiopic Abay"),local("EthiopicAbay-Regular");font-weight:400}
+@font-face{font-family:"Noto Sans Ethiopic";src:url("../fonts/NotoSansEthiopic-6.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+1200-139F,U+2D80-2DDF,U+AB00-AB2F}

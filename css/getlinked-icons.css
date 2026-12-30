@@ -1,0 +1,262 @@
+/* Tebibu's own icon motion file (getlinked-icon-motion.css), used as delivered. Only the automatic dark-mode line is removed: this page is always light. */
+/* GetLinked icon motion · v2.4
+   Markup:  <svg class="gl-icon gl-icon--like" viewBox="0 0 24 24"><g class="gl-icon__mv"> …icon paths… </g></svg>
+   Tap:     add .is-tapped (remove on animationend); toggle .is-active for the red tapped state.
+   Paths:   .gl-icon__line (stroke), .gl-icon__accent (fill shape), .gl-icon__dot (small fills). */
+.gl-icon{--gl-line:#886463;--gl-active:#EE402F;--gl-accent:#FDE3DD;display:block;overflow:visible}
+
+.gl-icon__mv{transform-box:view-box}
+.gl-icon__line{fill:none;stroke:var(--gl-line);stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s ease}
+.gl-icon__dot{fill:var(--gl-line);transition:fill .2s ease}
+.gl-icon__accent{fill:var(--gl-accent);opacity:0;transition:opacity .25s ease}
+.gl-icon.is-active .gl-icon__line{stroke:var(--gl-active)}
+.gl-icon.is-active .gl-icon__dot{fill:var(--gl-active)}
+.gl-icon.is-active .gl-icon__accent{opacity:1}
+
+/* Home · Gojo bet · The house settles onto the ground: a small drop with a soft squash, like setting a basket down. */
+.gl-icon--home .gl-icon__mv{transform-origin:12px 22px}
+.gl-icon--home.is-tapped .gl-icon__mv{animation:gl-home 520ms cubic-bezier(.22,1,.36,1) both}
+@keyframes gl-home{
+  0%{transform:translateY(0) scale(1,1)}
+  25%{transform:translateY(-3px) scale(.96,1.06)}
+  50%{transform:translateY(0) scale(1.06,.92)}
+  75%{transform:translateY(0) scale(.98,1.02)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+
+/* Posts · Teff stalk · The frame pops and settles, as if a new post has just landed in the feed. */
+.gl-icon--posts .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--posts.is-tapped .gl-icon__mv{animation:gl-posts 460ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gl-posts{
+  0%{transform:scale(1)}
+  33.3%{transform:scale(.86)}
+  66.7%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+
+/* Create · Berana pen · The pen makes two quick writing strokes and lifts off the page. */
+.gl-icon--create .gl-icon__mv{transform-origin:5px 19px}
+.gl-icon--create.is-tapped .gl-icon__mv{animation:gl-create 560ms cubic-bezier(.65,0,.35,1) both}
+@keyframes gl-create{
+  0%{transform:rotate(0deg) translateX(0)}
+  25%{transform:rotate(-10deg) translateX(1px)}
+  50%{transform:rotate(6deg) translateX(2px)}
+  75%{transform:rotate(-6deg) translateX(1px)}
+  100%{transform:rotate(0deg) translateX(0)}
+}
+
+/* Like · Buna bean · The bean pops with a small turn, the way beans jump in the roasting pan. */
+.gl-icon--like .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--like.is-tapped .gl-icon__mv{animation:gl-like 480ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gl-like{
+  0%{transform:scale(1) rotate(0deg)}
+  33.3%{transform:scale(.8) rotate(-12deg)}
+  66.7%{transform:scale(1.28) rotate(14deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+
+/* Comment · Awaj scroll · The scroll unrolls downward, ready for a reply. */
+.gl-icon--comment .gl-icon__mv{transform-origin:12px 4px}
+.gl-icon--comment.is-tapped .gl-icon__mv{animation:gl-comment 420ms cubic-bezier(.22,1,.36,1) both}
+@keyframes gl-comment{
+  0%{transform:scaleY(1)}
+  33.3%{transform:scaleY(.7)}
+  66.7%{transform:scaleY(1.06)}
+  100%{transform:scaleY(1)}
+}
+
+/* Share · Gursha · The hand moves forward and back, offering the bite to someone. */
+.gl-icon--share .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--share.is-tapped .gl-icon__mv{animation:gl-share 520ms cubic-bezier(.65,0,.35,1) both}
+@keyframes gl-share{
+  0%{transform:translate(0,0)}
+  33.3%{transform:translate(-1.5px,1px)}
+  66.7%{transform:translate(3px,-2px)}
+  100%{transform:translate(0,0)}
+}
+
+/* Repost · Tibeb loop · The arrows turn one full circle, passing the pattern on. */
+.gl-icon--repost .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--repost.is-tapped .gl-icon__mv{animation:gl-repost 600ms cubic-bezier(.22,1,.36,1) both}
+@keyframes gl-repost{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+/* Messages · Jebena · The jebena tips forward to pour, then sets back down. */
+.gl-icon--messages .gl-icon__mv{transform-origin:16px 21px}
+.gl-icon--messages.is-tapped .gl-icon__mv{animation:gl-messages 640ms cubic-bezier(.65,0,.35,1) both}
+@keyframes gl-messages{
+  0%{transform:rotate(0deg)}
+  25%{transform:rotate(-24deg)}
+  50%{transform:rotate(-24deg)}
+  75%{transform:rotate(4deg)}
+  100%{transform:rotate(0deg)}
+}
+
+/* Notifications · Dewel bell · The bell swings from its hanger and comes to rest. */
+.gl-icon--notifications .gl-icon__mv{transform-origin:12px 3px}
+.gl-icon--notifications.is-tapped .gl-icon__mv{animation:gl-notifications 640ms cubic-bezier(.22,1,.36,1) both}
+@keyframes gl-notifications{
+  0%{transform:rotate(0deg)}
+  20%{transform:rotate(16deg)}
+  40%{transform:rotate(-12deg)}
+  60%{transform:rotate(7deg)}
+  80%{transform:rotate(-3deg)}
+  100%{transform:rotate(0deg)}
+}
+
+/* Announcements · Tirumba · The trumpet lifts and gives one strong blast. */
+.gl-icon--announcements .gl-icon__mv{transform-origin:4px 16px}
+.gl-icon--announcements.is-tapped .gl-icon__mv{animation:gl-announcements 520ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gl-announcements{
+  0%{transform:rotate(0deg) scale(1)}
+  33.3%{transform:rotate(-8deg) scale(1.08)}
+  66.7%{transform:rotate(2deg) scale(.98)}
+  100%{transform:rotate(0deg) scale(1)}
+}
+
+/* Search · Kuraz lamp · The flame catches and flickers before burning steady. */
+.gl-icon--search .gl-icon__mv{transform-origin:12px 21px}
+.gl-icon--search.is-tapped .gl-icon__mv{animation:gl-search 560ms linear both}
+@keyframes gl-search{
+  0%{transform:scaleY(1)}
+  20%{transform:scaleY(1.07)}
+  40%{transform:scaleY(.96)}
+  60%{transform:scaleY(1.04)}
+  80%{transform:scaleY(.99)}
+  100%{transform:scaleY(1)}
+}
+
+/* Professionals · Shemma shuttle · The shuttle shoots across the loom and back. */
+.gl-icon--professionals .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--professionals.is-tapped .gl-icon__mv{animation:gl-professionals 520ms cubic-bezier(.65,0,.35,1) both}
+@keyframes gl-professionals{
+  0%{transform:translate(0,0)}
+  33.3%{transform:translate(3px,-2px)}
+  66.7%{transform:translate(-2px,1.4px)}
+  100%{transform:translate(0,0)}
+}
+
+/* Connect · Shoulder greeting · The two people lean in for the shoulder greeting. */
+.gl-icon--connect .gl-icon__mv{transform-origin:12px 20px}
+.gl-icon--connect.is-tapped .gl-icon__mv{animation:gl-connect 500ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gl-connect{
+  0%{transform:scaleX(1)}
+  33.3%{transform:scaleX(.88)}
+  66.7%{transform:scaleX(1.06)}
+  100%{transform:scaleX(1)}
+}
+
+/* Profile · Gabbi · A small nod, as when you are introduced. */
+.gl-icon--profile .gl-icon__mv{transform-origin:12px 20px}
+.gl-icon--profile.is-tapped .gl-icon__mv{animation:gl-profile 420ms cubic-bezier(.22,1,.36,1) both}
+@keyframes gl-profile{
+  0%{transform:translateY(0)}
+  33.3%{transform:translateY(-2.5px)}
+  66.7%{transform:translateY(.5px)}
+  100%{transform:translateY(0)}
+}
+
+/* Connections · Two in gabbi · Both people nod together. */
+.gl-icon--connections .gl-icon__mv{transform-origin:12px 20px}
+.gl-icon--connections.is-tapped .gl-icon__mv{animation:gl-connections 420ms cubic-bezier(.22,1,.36,1) both}
+@keyframes gl-connections{
+  0%{transform:translateY(0)}
+  33.3%{transform:translateY(-2.5px)}
+  66.7%{transform:translateY(.5px)}
+  100%{transform:translateY(0)}
+}
+
+/* Groups · Three in gabbi · The group gathers in a little closer. */
+.gl-icon--groups .gl-icon__mv{transform-origin:12px 20px}
+.gl-icon--groups.is-tapped .gl-icon__mv{animation:gl-groups 460ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gl-groups{
+  0%{transform:scaleX(1)}
+  33.3%{transform:scaleX(.9)}
+  66.7%{transform:scaleX(1.04)}
+  100%{transform:scaleX(1)}
+}
+
+/* Jobs · Sack on stick · The stick lifts and the sack bounces, ready for the journey. */
+.gl-icon--jobs .gl-icon__mv{transform-origin:4px 21px}
+.gl-icon--jobs.is-tapped .gl-icon__mv{animation:gl-jobs 560ms cubic-bezier(.22,1,.36,1) both}
+@keyframes gl-jobs{
+  0%{transform:rotate(0deg)}
+  25%{transform:rotate(-9deg)}
+  50%{transform:rotate(3deg)}
+  75%{transform:rotate(-1deg)}
+  100%{transform:rotate(0deg)}
+}
+
+/* Invitations · Sealed scroll · The seal is pressed onto the scroll. */
+.gl-icon--invitations .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--invitations.is-tapped .gl-icon__mv{animation:gl-invitations 420ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gl-invitations{
+  0%{transform:scale(1)}
+  33.3%{transform:scale(1.12)}
+  66.7%{transform:scale(.94)}
+  100%{transform:scale(1)}
+}
+
+/* Events · Calendar · The page flips over to the next day. */
+.gl-icon--events .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--events.is-tapped .gl-icon__mv{animation:gl-events 480ms cubic-bezier(.65,0,.35,1) both}
+@keyframes gl-events{
+  0%{transform:scaleY(1)}
+  50%{transform:scaleY(.08)}
+  100%{transform:scaleY(1)}
+}
+
+/* Pages · Mesob, lid open · The wesekenba lifts a little further to show what is inside. */
+.gl-icon--pages .gl-icon__mv{transform-origin:12px 20px}
+.gl-icon--pages.is-tapped .gl-icon__mv{animation:gl-pages 500ms cubic-bezier(.22,1,.36,1) both}
+@keyframes gl-pages{
+  0%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-2px) rotate(-5deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+
+/* Saved · Mesob, closed · The lid presses down, keeping the item safe. */
+.gl-icon--saved .gl-icon__mv{transform-origin:12px 21px}
+.gl-icon--saved.is-tapped .gl-icon__mv{animation:gl-saved 440ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gl-saved{
+  0%{transform:scaleY(1)}
+  33.3%{transform:scaleY(.9)}
+  66.7%{transform:scaleY(1.04)}
+  100%{transform:scaleY(1)}
+}
+
+/* Settings · Masinqo · The single string is plucked and hums. */
+.gl-icon--settings .gl-icon__mv{transform-origin:12px 21px}
+.gl-icon--settings.is-tapped .gl-icon__mv{animation:gl-settings 520ms linear both}
+@keyframes gl-settings{
+  0%{transform:translateX(0)}
+  16.7%{transform:translateX(1.2px)}
+  33.3%{transform:translateX(-1.2px)}
+  50%{transform:translateX(.9px)}
+  66.7%{transform:translateX(-.9px)}
+  83.3%{transform:translateX(.5px)}
+  100%{transform:translateX(0)}
+}
+
+/* Report · Gasha shield · The shield is raised and braced. */
+.gl-icon--report .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--report.is-tapped .gl-icon__mv{animation:gl-report 460ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gl-report{
+  0%{transform:scale(1) rotate(0deg)}
+  33.3%{transform:scale(1.1) rotate(-6deg)}
+  66.7%{transform:scale(1) rotate(3deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+
+/* Sign out · Leaving the hut · The arrow steps out of the door and back. */
+.gl-icon--sign-out .gl-icon__mv{transform-origin:12px 12px}
+.gl-icon--sign-out.is-tapped .gl-icon__mv{animation:gl-sign-out 520ms cubic-bezier(.65,0,.35,1) both}
+@keyframes gl-sign-out{
+  0%{transform:translateX(0)}
+  50%{transform:translateX(3px)}
+  100%{transform:translateX(0)}
+}
+
+@media (prefers-reduced-motion:reduce){.gl-icon.is-tapped .gl-icon__mv{animation:none}}
